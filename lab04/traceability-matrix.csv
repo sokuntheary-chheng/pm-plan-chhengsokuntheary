@@ -1,0 +1,49 @@
+req_id,story_id,wbs_code,test_idea,status
+FR-A1,US-01,2.3,AuthControllerTest.registerStudent (web slice),approved
+FR-A2,US-02,2.3,JwtServiceTest.expiresAfter12h (unit),approved
+FR-A3,US-03,2.3,SecurityConfigTest.studentGets403OnInstructorPage (web slice),approved
+FR-A4,US-04,2.3,ProfileControllerTest.updatesDisplayName (web slice),approved
+FR-A5,US-01,2.3,UserServiceTest.storesBcryptHash (unit),approved
+FR-C1,US-15,4.3,ScoringServiceTest.speedBonus (unit),approved
+FR-C2,US-15,4.3,ScoringServiceTest.wrongOrMissingScoresZero (unit),approved
+FR-C3,US-15,4.3,ScoringServiceTest.multiAnswerNeedsExactSet (unit),approved
+FR-C4,US-15,4.3,LeaderboardServiceTest.tieBreaksOnResponseTime (unit),approved
+FR-C4,US-16,4.3,LeaderboardServiceTest.tieBreaksOnResponseTime (unit),approved
+FR-N1,US-20,5.3,NotificationStompTest.toastOnPublicSessionOpened (WebSocket),approved
+FR-N2,US-20,5.3,NotificationStompTest.noticeOnSessionEnded (WebSocket),approved
+FR-Q1,US-05,3.1,QuizServiceTest.createsQuizWithVisibility (unit),approved
+FR-Q2,US-08,3.2,QuizEditorE2ETest.reorderQuestionsSurvivesReload (end-to-end),approved
+FR-Q3,US-06,3.1,QuestionValidatorTest.rejectsTimeLimitOutsideRange (unit),approved
+FR-Q4,US-07,3.1,QuestionServiceTest.requiresOneCorrectOption (unit),approved
+FR-Q5,US-05,3.2,QuizRepositoryTest.listsOnlyOwnQuizzes (repository),approved
+FR-Q6,US-06,3.1,QuestionControllerTest.oneOptionReturns400ProblemJson (web slice),approved
+FR-R1,US-18,5.1,AnalyticsServiceTest.listsPastSessions (unit),approved
+FR-R2,US-18,5.1,AnalyticsServiceTest.perQuestionDetail (unit),approved
+FR-R3,US-18,5.1,AnalyticsServiceTest.perParticipantDetail (unit),approved
+FR-R4,US-19,5.2,ExportControllerTest.csvHasHeaderAndRows (web slice),approved
+FR-R5,US-19,5.2,manual: PDF opens on desktop and phone,approved
+FR-S1,US-09,4.2,SessionServiceTest.openGeneratesUniqueCode (unit),approved
+FR-S2,US-12,4.2,ConcurrentSessionsTest.eventsStayInsideTheirSession (WebSocket),approved
+FR-S3,US-10,4.4,manual: lobby updates on two phones,approved
+FR-S4,US-11,4.2,SessionStompTest.questionOpenedCarriesDeadline (WebSocket),approved
+FR-S5,US-10,4.1,WebSocketConfigTest.sockJsFallbackConnects (WebSocket),approved
+FR-S5,US-11,4.1,WebSocketConfigTest.sockJsFallbackConnects (WebSocket),approved
+FR-S6,US-14,4.2,ConcurrencyTest.oneAnswerPerParticipant (unit),approved
+FR-S7,US-11,4.2,SessionServiceTest.rejectsLateAnswer (unit),approved
+FR-S8,US-16,4.3,LeaderboardServiceTest.topTenPlusOwnRank (unit),approved
+FR-S9,US-17,4.2,SessionStompTest.reconnectKeepsScore (WebSocket),approved
+FR-S10,US-13,4.4,SessionServiceTest.removedParticipantCannotAnswer (unit),approved
+FR-S11,US-11,4.2,SessionRepositoryTest.endPersistsResults (repository),approved
+FR-S12,US-21,4.5,SessionStompTest.joinWithNicknameOnly (WebSocket),approved
+NFR-1,US-10,4.1,manual: 50 clients receive QUESTION_OPENED within 500 ms (WebSocket load check),approved
+NFR-1,US-11,4.1,manual: 50 clients receive QUESTION_OPENED within 500 ms (WebSocket load check),approved
+NFR-1,US-16,4.1,manual: 50 clients receive QUESTION_OPENED within 500 ms (WebSocket load check),approved
+NFR-2,US-12,6.2,analysis: load test with 2000 simulated connections on 2 vCPU / 2 GB,approved
+NFR-3,US-14,4.2,SessionStompTest.ackWithin300ms (WebSocket),approved
+NFR-4,US-14,4.4,CountdownE2ETest.driftBelow200ms (end-to-end),approved
+NFR-5,,6.1,inspect: JaCoCo report >= 80 % and green CI history,approved
+NFR-6,,2.2,inspect: Flyway migration list and schema diff (repository),approved
+NFR-7,,4.4,"manual: demo on desktop and 375 px phone viewport, contrast check WCAG AA",approved
+PR-1,,8.1,demo: pilot session report with 50 students,approved
+PR-2,,6.3,demo: HTTPS /actuator/health returns UP on gicitc.com,approved
+TR-1,,7.1,demo: 45-minute instructor training with attendance list,approved
