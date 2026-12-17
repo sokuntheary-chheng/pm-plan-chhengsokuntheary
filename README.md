@@ -1,4 +1,4 @@
-# pm-plan-chhengsokuuntheary
+# pm-plan-chhengsokuntheary
 
 **Name:** Chheng Sokuntheary  
 **Course:** IT Project Management
