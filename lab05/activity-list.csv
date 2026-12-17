@@ -1,0 +1,25 @@
+id,name,work_package,predecessors,relationship,lag_days,owner,note
+A01,Write and sign the project charter,1.1,,,0,PM,charter signed by the sponsor; first activity
+A02,"Build the WBS, schedule and baseline v1.0",1.1,A01,FS,0,PM,plan v1.0 signed = milestone M1
+A03,"Set up repository, CI and Docker Compose",2.1,A02,FS,0,S2,CI green on main
+A04,Design the schema and Flyway migrations,2.2,A03,FS,0,S1,V1 applies on an empty PostgreSQL
+A05,"Implement register, login and JWT",2.3,A04,FS,0,S1,login returns a JWT valid 12 h; new technology so P is 1.6 x M
+A06,Implement the quiz REST API,3.1,A04,FS,0,S2,quiz and question endpoints return 201 and 400 problem+json
+A07,Build the quiz editor pages,3.2,A06,SS,3,S4,SS+3: pages start once the JSON contract of the quiz API is agreed (day 3 of A06)
+A08,Design the session state machine,4.2,A04,FS,0,S1,state diagram reviewed by the team
+A09,Implement SessionRegistry and join by code,4.2,A08,FS,0,S1,6-character code is unique; join test green
+A10,"Implement question open, close and server timer",4.2,A09,FS,0,S1,QUESTION_OPENED carries the server deadline; late answer rejected
+A11,Implement the STOMP WebSocket client library,4.1,A10,SS,4,S3,SS+4: the client starts when the STOMP event names are agreed (day 4 of A10); new technology
+A12,Implement scoring and the leaderboard,4.3,A10,FS,0,S2,875 and 625 points in the worked example; top 10 plus own rank
+A13,Build the host console and play pages,4.4,"A05,A11,A12",FS,0,S3,host opens a question and a phone answers before the timer closes it
+A14,Implement nickname-only joining (CR-001),4.5,"A05,A09",FS,0,S2,nickname join works for a public session only
+A15,Implement session history and analytics,5.1,A12,FS,0,S2,past sessions list with average score
+A16,Implement CSV and PDF export,5.2,A15,FS,0,S2,CSV has a header and one row per participant
+A17,Implement the notification toast,5.3,A11,FS,0,S4,toast on a public session opening
+A18,Write integration and end-to-end tests,6.1,A13,SS,4,S4,SS+4: tests are written alongside the pages and start 4 days after A13 starts; 80 % line coverage on service and real-time code
+A19,Run the load test with 100 simulated students,6.2,"A18,A21,A07,A14,A16,A17",FS,0,S2,p95 broadcast 500 ms or less; 2000 connections on 2 vCPU
+A20,Write the user guide and training handout,7.1,A18,FF,0,S3,FF: the guide finishes together with the tests so that it describes the final screens
+A21,Deploy on the VPS and write the runbook,6.3,"A13,VPS",FS,-2,S1,"FS-2 lead: deployment scripts start two days before the pages are finished (the pipeline already exists); VPS = external dependency, provisioned by the IT department by day 40"
+A22,Run the pilot with 50 students,8.1,A24,FS,5,PM,FS+5 = visible schedule reserve of 5 days owned by the PM; 45 of 50 students answer
+A23,Draw the UML diagram set,7.2,A13,FS,0,S1,11 diagrams consistent with the code
+A24,Assemble the hand-over package,8.2,"A19,A20,A23",FS,0,S2,"runbook, test report and UML set handed over"

@@ -1,0 +1,26 @@
+id,name,O,M,P,E,sigma,var,duration_days,people,effort_h,comment
+A01,Write and sign the project charter,3,4,5,4.00,0.33,0.11,4,1,32,
+A02,"Build the WBS, schedule and baseline v1.0",4,5,8,5.33,0.67,0.44,5,4,160,
+A03,"Set up repository, CI and Docker Compose",2,3,5,3.17,0.50,0.25,3,1,24,
+A04,Design the schema and Flyway migrations,4,6,10,6.33,1.00,1.00,6,1,48,
+A05,"Implement register, login and JWT",8,10,16,10.67,1.33,1.78,11,1,88,new technology (JWT): P = 1.6 x M
+A06,Implement the quiz REST API,5,7,11,7.33,1.00,1.00,7,1,56,
+A07,Build the quiz editor pages,4,6,10,6.33,1.00,1.00,6,1,48,
+A08,Design the session state machine,2,3,5,3.17,0.50,0.25,3,1,24,"A08+A09+A10 = 3.17+5.33+6.50 = 15.0 expected days, inside the 12 to 30 range of the deck's session engine"
+A09,Implement SessionRegistry and join by code,4,5,8,5.33,0.67,0.44,5,1,40,
+A10,"Implement question open, close and server timer",4,6,11,6.50,1.17,1.36,7,1,56,
+A11,Implement the STOMP WebSocket client library,6,8,14,8.67,1.33,1.78,9,1,72,new technology (STOMP): P = 1.75 x M
+A12,Implement scoring and the leaderboard,3,4,7,4.33,0.67,0.44,4,1,32,
+A13,Build the host console and play pages,7,9,15,9.67,1.33,1.78,10,2,160,
+A14,Implement nickname-only joining (CR-001),2,3,5,3.17,0.50,0.25,3,1,24,
+A15,Implement session history and analytics,4,5,8,5.33,0.67,0.44,5,1,40,
+A16,Implement CSV and PDF export,3,4,7,4.33,0.67,0.44,4,1,32,
+A17,Implement the notification toast,1,2,4,2.17,0.50,0.25,2,1,16,
+A18,Write integration and end-to-end tests,6,8,13,8.50,1.17,1.36,9,2,144,
+A19,Run the load test with 100 simulated students,3,5,11,5.67,1.33,1.78,6,2,96,load test: the pessimistic case includes one tuning round
+A20,Write the user guide and training handout,4,5,8,5.33,0.67,0.44,5,1,40,
+A21,Deploy on the VPS and write the runbook,3,4,8,4.50,0.83,0.69,5,1,40,
+A22,Run the pilot with 50 students,2,3,4,3.00,0.33,0.11,3,4,96,
+A23,Draw the UML diagram set,6,8,12,8.33,1.00,1.00,8,1,64,
+A24,Assemble the hand-over package,2,2,4,2.33,0.33,0.11,2,1,16,
+TOTAL,,,,,,,,,,1448,"largest variances: A05 (1.78), A11 (1.78), A13 (1.78)"
