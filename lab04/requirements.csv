@@ -1,0 +1,45 @@
+id,type,statement,source,priority,verification,status
+FR-A1,FR,"A guest registers with e-mail, display name, password and role (instructor or student)",brief,M,test,approved
+FR-A2,FR,Login returns a token (JWT) that is valid for 12 hours and rejected afterwards,brief,M,test,approved
+FR-A3,FR,Instructor pages and APIs answer 403 to a student; student pages answer 403 to a guest,brief,M,test,approved
+FR-A4,FR,A logged-in user changes own display name and password,brief,M,test,approved
+FR-A5,FR,Passwords are stored as salted hashes and must have at least 8 characters,brief,M,test,approved
+FR-C1,FR,"A correct answer earns points x (0.5 + 0.5 x remaining / limit), rounded",brief,M,test,approved
+FR-C2,FR,A wrong or missing answer earns 0 points,brief,M,test,approved
+FR-C3,FR,A multi-answer question is correct only if the selected set equals the correct set,brief,M,test,approved
+FR-C4,FR,Ties on the leaderboard break on total response time (lower is better),brief,M,test,approved
+FR-N1,FR,Students see a toast when a public session they can join is opened,brief,S,demo,approved
+FR-N2,FR,Participants see a notice when the session they joined ends,brief,S,demo,approved
+FR-Q1,FR,"An instructor creates a quiz with title, description and visibility (private or public)",brief,M,test,approved
+FR-Q2,FR,"An instructor adds, edits, reorders and deletes the questions of a quiz",brief,M,test,approved
+FR-Q3,FR,A question has 2 to 6 options and a time limit of 5 to 300 seconds,brief,M,test,approved
+FR-Q4,FR,A question is single-answer or multi-answer and has at least one correct option,brief,M,test,approved
+FR-Q5,FR,"An instructor lists, opens and deletes the own quizzes and sees no quiz of another instructor",brief,M,test,approved
+FR-Q6,FR,Invalid quiz or question data is refused with 400 problem+json and a field error,brief,M,test,approved
+FR-R1,FR,"An instructor lists past sessions with date, participant count and average score",brief,S,test,approved
+FR-R2,FR,"An instructor opens the per-question detail of a past session (percent correct, average time)",brief,S,test,approved
+FR-R3,FR,"An instructor opens the per-participant detail of a past session (answers, score, rank)",brief,S,test,approved
+FR-R4,FR,An instructor downloads the results of a session as a CSV file,brief,S,test,approved
+FR-R5,FR,An instructor downloads the results of a session as a PDF file,brief,S,demo,approved
+FR-S1,FR,An instructor opens a session on a quiz; the server issues a unique 6-character join code,brief,M,test,approved
+FR-S2,FR,Several sessions run at the same time and their events never reach each other's participants,brief,M,test,approved
+FR-S3,FR,A student joins with the code and sees the lobby with the list of participants,brief,M,demo,approved
+FR-S4,FR,The host starts the session and opens the next question; QUESTION_OPENED carries a server deadline,brief,M,test,approved
+FR-S5,FR,Session events are broadcast over STOMP on WebSocket with a SockJS fallback,brief,M,test,approved
+FR-S6,FR,A participant can submit one answer per question while it is open; ANSWER_ACK confirms it,brief,M,test,approved
+FR-S7,FR,A question closes on its timer or when the host closes it; a later answer is rejected,brief,M,test,approved
+FR-S8,FR,After each question RESULT and LEADERBOARD show the top 10 and the participant's own rank,brief,M,test,approved
+FR-S9,FR,A participant who reconnects during a session keeps the score and the current question,brief,M,test,approved
+FR-S10,FR,The host removes a participant; the removed participant can no longer answer,brief,M,test,approved
+FR-S11,FR,"Ending a session emits SESSION_ENDED and persists all answers, scores and ranks",brief,M,test,approved
+FR-S12,FR,"A student joins a public session with a nickname only, without an account (CR-001)",CR-001,S,test,approved
+NFR-1,NFR,A broadcast reaches all clients within 500 ms (95th percentile),brief,M,demo,approved
+NFR-2,NFR,One instance serves 20 sessions x 100 participants (2000 WebSocket connections) on 2 vCPU and 2 GB RAM,brief,M,analysis,approved
+NFR-3,NFR,An answer is acknowledged within 300 ms,brief,M,test,approved
+NFR-4,NFR,The client countdown drifts less than 200 ms from the server deadline,brief,M,test,approved
+NFR-5,NFR,Line coverage is at least 80 % on the service and real-time code and CI is green on every merge,brief,M,inspect,approved
+NFR-6,NFR,All data lives in PostgreSQL on the campus VPS and the schema changes only through Flyway migrations,charter,M,inspect,approved
+NFR-7,NFR,Pages are responsive for phone and desktop viewports and contrast meets WCAG AA,brief,S,demo,approved
+PR-1,project,Pilot session with 50 students in week 14,charter,M,demo,approved
+PR-2,project,The application is deployed on the gicitc.com VPS over HTTPS with Docker Compose,charter,M,demo,approved
+TR-1,training,Instructors receive one 45-minute training session before the pilot,scope statement,M,demo,approved
