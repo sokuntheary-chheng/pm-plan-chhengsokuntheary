@@ -1,0 +1,16 @@
+id,normal_d,crash_d,normal_h,crash_h,slope_h_per_day,max_saving_d,fast_track
+A01,4,4,32,32,n/a,0,
+A02,5,3,160,190,=(E3-D3)/(B3-C3),=B3-C3,
+A03,3,3,24,24,n/a,0,
+A04,6,4,48,78,=(E5-D5)/(B5-C5),=B5-C5,
+A08,3,1,24,54,=(E6-D6)/(B6-C6),=B6-C6,
+A09,5,1,40,88,=(E7-D7)/(B7-C7),=B7-C7,
+A10,7,3,56,104,=(E8-D8)/(B8-C8),=B8-C8,
+A11,9,7,72,92,=(E9-D9)/(B9-C9),=B9-C9,"A10-A11 SS+4 -> SS+2: -2 d, rework risk: STOMP event names"
+A13,10,8,160,180,=(E10-D10)/(B10-C10),=B10-C10,"A11-A13 FS -> FS-2: -2 d (A12 then limits), rework risk: client API"
+A18,9,6,72,132,=(E11-D11)/(B11-C11),=B11-C11,"A13-A18 SS+4 -> SS+2: -2 d together with A21 FS-4, rework risk: tests on unfinished pages"
+A21,5,5,40,40,n/a,0,"A13-A21 FS-2 -> FS-4: needed with the A18 change, risk: scripts on unfinished pages"
+A19,6,3,48,108,=(E13-D13)/(B13-C13),=B13-C13,
+A24,2,2,16,16,n/a,0,
+A22,3,3,96,96,n/a,0,
+A23,8,6,64,94,=(E16-D16)/(B16-C16),=B16-C16,"A13-A23 FS -> SS+5: -5 d, becomes critical after the first steps, rework risk: UML redrawn"
